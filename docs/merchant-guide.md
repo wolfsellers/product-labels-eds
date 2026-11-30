@@ -205,6 +205,14 @@ The app only sends its credentials to `*.api.commerce.adobe.com`, so a PaaS URL 
 | Customer groups, store views or the Products tab are empty | **Commerce REST API base URL** and **Catalog Service view ID** on the configuration page.                                                                                                                                                 |
 | Labels do not appear on the storefront                     | `product-labels-endpoint` in the site configuration; the storefront origin is in **Storefront origins**; the label is active, inside its schedule and its conditions match (use the **Products** tab); wait up to 5 minutes after saving. |
 
+## Pricing and license
+
+- **USD 99 per production domain, one-time payment.** Includes the staging, development and testing
+  environments of that store, and the updates of version 1.x.
+- Each additional production domain needs its own license. Licenses cannot be resold, shared or
+  transferred to another domain or company.
+- Full terms: [End User License Agreement](eula.md).
+
 ## Support
 
 - **Email:** [soporte@wolfsellers.com](mailto:soporte@wolfsellers.com) (Wolf Sellers)

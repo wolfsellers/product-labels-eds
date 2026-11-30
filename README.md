@@ -158,5 +158,6 @@ version of the Product Labels app it matches (for example `v1.0.0`).
 
 ## License
 
-[MIT](LICENSE). The Product Labels app itself is distributed through Adobe Exchange under its own
-terms.
+[MIT](LICENSE). The Product Labels app itself is distributed through Adobe Exchange under its
+[End User License Agreement](docs/eula.md) (USD 99 per production domain); this kit does not work
+without a licensed copy of the app.
