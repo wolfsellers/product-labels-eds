@@ -1,0 +1,208 @@
+/* Etiquetas de producto (scripts/product-labels.js): van encimadas sobre la imagen, así que no
+   ocupan espacio ni mueven el layout. */
+
+.product-labels-host {
+  position: relative;
+}
+
+.product-labels {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+
+  /* Permite que el texto de la etiqueta se mida contra el ancho de la imagen (cqw) */
+  container-type: inline-size;
+}
+
+/* Un contenedor por posición; las etiquetas que comparten posición se apilan */
+.product-labels__slot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--product-labels-gap, 6px);
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.product-labels__slot[data-position$='-center'] {
+  align-items: center;
+}
+
+.product-labels__slot[data-position$='-right'] {
+  align-items: flex-end;
+}
+
+.product-labels__slot[data-position^='middle-'] {
+  justify-content: center;
+}
+
+.product-labels__slot[data-position^='bottom-'] {
+  justify-content: flex-end;
+}
+
+/* Ajuste global "en fila": los ejes del contenedor se invierten */
+.product-labels[data-alignment='horizontal'] .product-labels__slot {
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.product-labels[data-alignment='horizontal'] .product-labels__slot[data-position$='-center'] {
+  justify-content: center;
+}
+
+.product-labels[data-alignment='horizontal'] .product-labels__slot[data-position$='-right'] {
+  justify-content: flex-end;
+}
+
+.product-labels[data-alignment='horizontal'] .product-labels__slot[data-position^='middle-'] {
+  align-items: center;
+}
+
+.product-labels[data-alignment='horizontal'] .product-labels__slot[data-position^='bottom-'] {
+  align-items: flex-end;
+}
+
+/* En imágenes muy chicas la etiqueta sería ilegible y taparía el producto: no se muestra */
+@container (width < 140px) {
+  .product-labels__slot {
+    display: none;
+  }
+}
+
+.product-label {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+/* En fila, cada etiqueta conserva su ancho en vez de encogerse */
+.product-labels[data-alignment='horizontal'] .product-label {
+  flex: none;
+}
+
+/* La variable {BR} llega como salto de línea */
+.product-label__text {
+  white-space: pre-line;
+}
+
+a.product-label {
+  pointer-events: auto;
+}
+
+a.product-label:hover {
+  text-decoration: none;
+}
+
+.product-label--shape {
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.product-label--image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.product-label--image .product-label__text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+}
+
+/* Tooltip: aparece al pasar el cursor, al enfocar la etiqueta con el teclado o, en pantallas
+   táctiles, al tocarla (clase is-open). Se abre hacia adentro de la imagen para que no lo
+   recorte el contenedor. */
+.product-label--tooltip {
+  pointer-events: auto;
+  cursor: help;
+}
+
+a.product-label--tooltip {
+  cursor: pointer;
+}
+
+.product-label__tooltip {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 3;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(220px, 80cqw);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #fff;
+  text-align: left;
+  white-space: pre-line;
+  visibility: hidden;
+  background-color: #111827;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+  opacity: 0;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+}
+
+.product-labels__slot[data-position$='-center'] .product-label__tooltip {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.product-labels__slot[data-position$='-right'] .product-label__tooltip {
+  right: 0;
+  left: auto;
+}
+
+.product-labels__slot[data-position^='bottom-'] .product-label__tooltip {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
+.product-label--tooltip:hover > .product-label__tooltip,
+.product-label--tooltip:focus-visible > .product-label__tooltip,
+.product-label--tooltip.is-open > .product-label__tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+.product-label--tooltip:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+
+/* "Solo escritorio": en pantallas táctiles la etiqueta vuelve a dejar pasar el toque */
+@media (hover: none) {
+  .product-label--tooltip-desktop {
+    pointer-events: none;
+  }
+
+  a.product-label--tooltip-desktop {
+    pointer-events: auto;
+  }
+
+  .product-label--tooltip-desktop > .product-label__tooltip {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-label__tooltip {
+    transition: none;
+  }
+}
