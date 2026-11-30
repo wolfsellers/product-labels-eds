@@ -1,6 +1,6 @@
 # Product Labels — End User License Agreement
 
-**Version 1.0 · Effective [EFFECTIVE DATE]**
+**Version 1.0 · Effective November 30, 2026**
 
 This End User License Agreement ("Agreement") is between **WOLF GLOBAL PARTNERS AND ECOMM, S.A. de
 C.V.**, doing business as **Wolf Sellers** ("Wolf Sellers", "we"), and the company that acquires a
@@ -86,8 +86,10 @@ the App and stop using it. Sections 4, 5, 7, 8 and 10 survive termination.
 
 ## 10. Governing law
 
-This Agreement is governed by the laws of [GOVERNING LAW], and any dispute will be submitted to
-the courts of [JURISDICTION].
+This Agreement is governed by the federal laws of the United Mexican States. Any dispute will be
+submitted to the competent courts of Mexico City, Mexico, and the parties waive any other
+jurisdiction that may correspond to them by reason of their present or future domicile or for any
+other reason.
 
 ## 11. Contact
 
