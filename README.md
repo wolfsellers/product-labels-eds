@@ -24,7 +24,7 @@ The script loads its own stylesheet (with `loadCSS` and `window.hlx.codeBasePath
 ## Setup
 
 1. **Install the app** in your Commerce instance from its Adobe Exchange listing (see the
-   installation steps in the documentation linked from the listing).
+   [merchant guide](docs/merchant-guide.md#installation)).
 
 2. **Allow your storefront origins.** On the app's configuration page in Adobe Exchange, add them
    to **Storefront origins**, separated by commas:
